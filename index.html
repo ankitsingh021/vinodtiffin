@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinod Tiffin Services | Ghar Jaisa Khana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --slate-dark: #252c36;
+      --slate-mid: #323b47;
+      --poster-cream: #ece8e1;
+      --poster-panel: #dfdad0;
+      --yellow-accent: #f3c623;
+      --amber-cta: #f09a1e;
+      --crimson: #c6383e;
+      --crimson-dark: #9e262b;
+      --page-bg: #f6f4f0;
+      --card-bg: #ffffff;
+      --text: #1f242b;
+      --muted: #66707d;
+      --border: #e3ded4;
+      --green: #16833a;
+      --green-dark: #0f622a;
+      --upi-blue: #1a56db;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 6px 18px rgba(31, 36, 43, 0.06);
+      --shadow-md: 0 16px 38px rgba(31, 36, 43, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--page-bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 72px;
+    }
+
+    h1, h2, h3, .price, .summary-total {
+      font-family: "Outfit", system-ui, sans-serif;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+    }
+
+    /* ===========================
+       SPLIT POSTER HERO
+       =========================== */
+    .poster-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      background: var(--poster-cream);
+      border: 1px solid var(--border);
+    }
+
+    .poster-left {
+      background: linear-gradient(155deg, var(--slate-dark) 0%, var(--slate-mid) 100%);
+      color: #f4f5f7;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .poster-left h1 {
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.06;
+      color: var(--yellow-accent);
+      letter-spacing: -0.02em;
+    }
+
+    .poster-left p {
+      font-size: 1.02rem;
+      color: #e2e6ec;
+      max-width: 38ch;
+    }
+
+    .timing-list {
+      font-size: 0.92rem;
+      color: #cfd6df;
+      margin-top: 2px;
+    }
+
+    .timing-list div {
+      margin-bottom: 3px;
+    }
+
+    .poster-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      margin-top: 6px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--amber-cta);
+      color: #1d1812;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(240, 154, 30, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .poster-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(240, 154, 30, 0.42);
+    }
+
+    .poster-right {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(240, 154, 30, 0.16), transparent 65%),
+        linear-gradient(180deg, #faf6ef 0%, var(--poster-panel) 100%);
+      display: grid;
+      place-items: center;
+      padding: 26px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-logo-frame {
+      width: min(260px, 78%);
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 2px solid rgba(198, 56, 62, 0.18);
+      box-shadow: 0 14px 30px rgba(31, 36, 43, 0.14);
+      padding: 14px;
+      display: grid;
+      place-items: center;
+      animation: floatLogo 4s ease-in-out infinite;
+    }
+
+    .hero-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Crimson Announcement Strip */
+    .ticker-bar {
+      margin-top: 12px;
+      background: linear-gradient(90deg, var(--crimson-dark) 0%, var(--crimson) 100%);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ticker-bar span.upi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    /* ===========================
+       "CHOOSE YOUR PLAN" ROW
+       =========================== */
+    .section-head {
+      margin: 34px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-head h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .plan-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .plan-card .tier-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .plan-card .price {
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .plan-card .desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .plan-card.featured {
+      background: linear-gradient(155deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+      border-color: var(--crimson-dark);
+      color: #fff;
+    }
+
+    .plan-card.featured .tier-name,
+    .plan-card.featured .desc {
+      color: #ffe2e3;
+    }
+
+    .plan-card.featured .price {
+      color: #fff;
+    }
+
+    .plan-card.active {
+      outline: 3px solid var(--amber-cta);
+      outline-offset: 2px;
+    }
+
+    /* ===========================
+       ORDER FORM BOX
+       =========================== */
+    .order-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .duration-panel {
+      background: #f9f7f3;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 18px;
+    }
+
+    .duration-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .duration-hint {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--crimson);
+      background: rgba(198, 56, 62, 0.1);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .segmented-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--crimson);
+    }
+
+    .pill-btn.active {
+      background: var(--slate-dark);
+      color: var(--yellow-accent);
+      border-color: var(--slate-dark);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .address-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .label-row label {
+      margin-bottom: 0;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #d7d1c6;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--slate-dark);
+      box-shadow: 0 0 0 3px rgba(37, 44, 54, 0.12);
+    }
+
+    .mini-btn {
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .location-btn {
+      background: #fff6e6;
+      border-color: var(--amber-cta);
+      color: #8f5300;
+    }
+
+    .edit-btn:hover {
+      background: var(--slate-dark);
+      color: #fff;
+      border-color: var(--slate-dark);
+    }
+
+    .location-status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .location-status.success { color: var(--green); font-weight: 600; }
+    .location-status.error { color: var(--crimson); font-weight: 600; }
+
+    .summary {
+      background: #f4f6f8;
+      border: 1.5px solid #cfd6df;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 18px 0 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .summary-meta strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .summary-meta span {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .summary-total {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--crimson);
+    }
+
+    .upi-box {
+      background: #faf9f6;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .radio-card:has(input:checked) {
+      border-color: var(--crimson);
+      background: #fff5f5;
+      color: var(--crimson-dark);
+    }
+
+    .upi-details {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .upi-id-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .upi-apps-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .copy-btn {
+      background: var(--slate-dark);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .upi-pay-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--upi-blue);
+      color: #fff;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .upi-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #22a84c 0%, var(--green-dark) 100%);
+      color: #fff;
+      border: none;
+      padding: 15px 18px;
+      border-radius: 12px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(22, 131, 58, 0.28);
+    }
+
+    .note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .poster-hero,
+      .plans {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .row,
+      .payment-options {
+        grid-template-columns: 1fr;
+      }
+
+      .segmented-pills {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .poster-left {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="wrap">
+    <!-- Split Poster Hero -->
+    <section class="poster-hero">
+      <div class="poster-left">
+        <h1>Vinod Tiffin Services</h1>
+        <p>Ghar jaisa khana for delivery riders, students and working professionals.</p>
+        <div class="timing-list">
+          <div>Lunch: 12:30 – 2:00 PM</div>
+          <div>Dinner: 7:30 – 9:30 PM</div>
+        </div>
+        <a href="#order-form-section" class="poster-cta">Order your tiffin</a>
+      </div>
+      <div class="poster-right">
+        <div class="hero-logo-frame">
+          <img src="logo.png" alt="Vinod Tiffin Service Logo" class="hero-logo-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Crimson Ticker Strip -->
+    <div class="ticker-bar">
+      <span>One tiffin ₹80 • Weekly two-time ₹700 • Monthly ₹3,000</span>
+      <span class="upi-pill">UPI: vinodt3353@ptyes</span>
+    </div>
+
+    <!-- Choose Your Plan -->
+    <div class="section-head">
+      <h2>Choose your plan</h2>
+    </div>
+    <div class="plans" id="planCards">
+      <div class="plan-card active" data-unit="day">
+        <div class="tier-name">One tiffin</div>
+        <div class="price">₹80</div>
+        <div class="desc">Roti Sabji or Chawal Dal today</div>
+      </div>
+      <div class="plan-card" data-unit="week">
+        <div class="tier-name">Weekly</div>
+        <div class="price">₹700</div>
+        <div class="desc">Two-time diet for your work or study week</div>
+      </div>
+      <div class="plan-card featured" data-unit="month">
+        <div class="tier-name">Monthly premium</div>
+        <div class="price">₹3,000</div>
+        <div class="desc">Set your meals for the whole month</div>
+      </div>
+    </div>
+
+    <!-- Order Form -->
+    <section class="order-box" id="order-form-section">
+      <div class="duration-panel">
+        <div class="duration-header">
+          <label style="margin: 0;">Order Quantity / Duration</label>
+          <span class="duration-hint" id="durationHint">Rate: ₹80 / day</span>
+        </div>
+        <div class="segmented-pills" id="durationPills">
+          <button type="button" class="pill-btn active" data-mode="day" data-qty="1">1 Day (₹80)</button>
+          <button type="button" class="pill-btn" data-mode="week" data-qty="1">1 Week (₹700)</button>
+          <button type="button" class="pill-btn" data-mode="week" data-qty="2">2 Weeks (₹1,400)</button>
+          <button type="button" class="pill-btn" data-mode="month" data-qty="1">1 Month (₹3,000)</button>
+        </div>
+      </div>
+
+      <form id="orderForm">
+        <div class="row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Rahul Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="slot">Preferred Meal Slot</label>
+            <select id="slot">
+              <option value="Lunch">Lunch (12:30 – 2:00 PM)</option>
+              <option value="Dinner">Dinner (7:30 – 9:30 PM)</option>
+              <option value="Both Lunch &amp; Dinner">Both Lunch &amp; Dinner</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="qty" id="qtyLabel">Quantity (Days)</label>
+            <input type="number" id="qty" value="1" min="1" max="24" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="preference">Meal Preference</label>
+          <select id="preference">
+            <option value="Roti Sabji">Roti Sabji</option>
+            <option value="Chawal Dal">Chawal Dal</option>
+            <option value="Mix (Both)">Mix (Both as per menu)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="address">Delivery Address / Landmark</label>
+            <div class="address-actions">
+              <button type="button" id="locationBtn" class="mini-btn location-btn">📍 Use Current Location</button>
+              <button type="button" id="editAddressBtn" class="mini-btn edit-btn">✏️ Edit Address</button>
+              <button type="button" id="clearAddressBtn" class="mini-btn">Clear</button>
+            </div>
+          </div>
+          <textarea id="address" rows="3" placeholder="House/PG No., Floor, Street, Area" required></textarea>
+          <p id="locationStatus" class="location-status"></p>
+          <input type="hidden" id="mapLink" value="" />
+        </div>
+
+        <div class="summary">
+          <div class="summary-meta">
+            <strong id="summaryPlan">One-Time Diet (Daily) × 1 day</strong>
+            <span>Total payable amount</span>
+          </div>
+          <div class="summary-total" id="totalPrice">₹80</div>
+        </div>
+
+        <div class="upi-box">
+          <label style="margin: 0;">Payment Method</label>
+          <div class="payment-options">
+            <label class="radio-card">
+              <input type="radio" name="paymentMode" value="UPI (Paid Online)" checked />
+              Pay via UPI (All Apps)
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="paymentMode" value="Cash on Delivery" />
+              Cash on Delivery (COD)
+            </label>
+          </div>
+
+          <div id="upiDetails" class="upi-details">
+            <div class="upi-id-row">
+              <span>UPI ID: <strong id="upiIdText">vinodt3353@ptyes</strong></span>
+              <button type="button" id="copyUpiBtn" class="copy-btn">Copy</button>
+            </div>
+            <p class="upi-apps-note">Accepts all UPI apps — Paytm, Google Pay, PhonePe, BHIM, and bank UPI.</p>
+            <a id="upiPayLink" class="upi-pay-btn" href="#">Pay ₹80 via UPI App</a>
+            <p class="upi-hint">After paying, enter your UTR/Ref No. below (optional) or attach the screenshot on WhatsApp.</p>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="utr">UPI Ref / UTR Number (Optional)</label>
+              <input type="text" id="utr" placeholder="e.g. 412345678901" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="whatsapp-btn">Confirm &amp; Order on WhatsApp</button>
+        <p class="note">Orders are saved to our order sheet and open directly in WhatsApp with your edited address and map pin.</p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const WHATSAPP_NUMBER = "919876543210";
+    const UPI_ID = "vinodt3353@ptyes";
+    const PAYEE_NAME = "Vinod Tiffin Services";
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwBYpP3Ds83qoWFtb1tSrGVRDnt8wRoMskGkMf3-rAFxdnWmox3pL3IErhMnKnjpJ9Gmw/exec";
+
+    const PLAN_CONFIG = {
+      day: { name: "One-Time Diet (Daily)", price: 80, label: "Quantity (Days)", unit: "day", plural: "days" },
+      week: { name: "Weekly Two-Time Diet", price: 700, label: "Quantity (Weeks)", unit: "week", plural: "weeks" },
+      month: { name: "Monthly Plan", price: 3000, label: "Quantity (Months)", unit: "month", plural: "months" }
+    };
+
+    let currentMode = "day";
+
+    const cards = document.querySelectorAll(".plan-card");
+    const pills = document.querySelectorAll(".pill-btn");
+    const qtyInput = document.getElementById("qty");
+    const qtyLabel = document.getElementById("qtyLabel");
+    const durationHint = document.getElementById("durationHint");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const summaryPlanEl = document.getElementById("summaryPlan");
+    const upiIdText = document.getElementById("upiIdText");
+    const upiPayLink = document.getElementById("upiPayLink");
+    const copyUpiBtn = document.getElementById("copyUpiBtn");
+    const upiDetails = document.getElementById("upiDetails");
+    const paymentRadios = document.querySelectorAll('input[name="paymentMode"]');
+    const addressInput = document.getElementById("address");
+    const locationBtn = document.getElementById("locationBtn");
+    const editAddressBtn = document.getElementById("editAddressBtn");
+    const clearAddressBtn = document.getElementById("clearAddressBtn");
+    const locationStatus = document.getElementById("locationStatus");
+    const mapLinkInput = document.getElementById("mapLink");
+    const form = document.getElementById("orderForm");
+
+    upiIdText.textContent = UPI_ID;
+
+    function syncActiveCardAndPill(qtyValue) {
+      cards.forEach((c) => c.classList.toggle("active", c.dataset.unit === currentMode));
+      pills.forEach((p) => {
+        const isMatch = p.dataset.mode === currentMode && parseInt(p.dataset.qty, 10) === qtyValue;
+        p.classList.toggle("active", isMatch);
+      });
+    }
+
+    function updateTotal() {
+      const cfg = PLAN_CONFIG[currentMode];
+      const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+      const total = cfg.price * qty;
+      const unitText = qty === 1 ? cfg.unit : cfg.plural;
+
+      qtyLabel.textContent = cfg.label;
+      durationHint.textContent = `Rate: ₹${cfg.price.toLocaleString("en-IN")} / ${cfg.unit}`;
+      summaryPlanEl.textContent = `${cfg.name} × ${qty} ${unitText}`;
+      totalPriceEl.textContent = "₹" + total.toLocaleString("en-IN");
+
+      const note = encodeURIComponent(`${cfg.name} x${qty} ${unitText}`);
+      const pn = encodeURIComponent(PAYEE_NAME);
+      upiPayLink.href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${pn}&am=${total}&cu=INR&tn=${note}`;
+      upiPayLink.textContent = `Pay ₹${total.toLocaleString("en-IN")} via UPI App`;
+
+      syncActiveCardAndPill(qty);
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        currentMode = card.dataset.unit;
+        if (!qtyInput.value || parseInt(qtyInput.value, 10) < 1) qtyInput.value = 1;
+        updateTotal();
+      });
+    });
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        currentMode = pill.dataset.mode;
+        qtyInput.value = pill.dataset.qty;
+        updateTotal();
+      });
+    });
+
+    qtyInput.addEventListener("input", updateTotal);
+
+    paymentRadios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        upiDetails.style.display = radio.value.startsWith("UPI") ? "block" : "none";
+      });
+    });
+
+    copyUpiBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(UPI_ID);
+        copyUpiBtn.textContent = "Copied!";
+        setTimeout(() => (copyUpiBtn.textContent = "Copy"), 1500);
+      } catch {
+        copyUpiBtn.textContent = "Copy manually";
+      }
+    });
+
+    async function reverseGeocode(lat, lng) {
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`,
+          { headers: { Accept: "application/json" } }
+        );
+        if (!res.ok) return "";
+        const data = await res.json();
+        return data.display_name || "";
+      } catch {
+        return "";
+      }
+    }
+
+    locationBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        locationStatus.textContent = "Location is not supported by your browser.";
+        locationStatus.className = "location-status error";
+        return;
+      }
+
+      locationStatus.textContent = "Fetching your current location and address...";
+      locationStatus.className = "location-status";
+
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const lat = position.coords.latitude.toFixed(6);
+          const lng = position.coords.longitude.toFixed(6);
+          const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+          mapLinkInput.value = mapsUrl;
+
+          const readableAddress = await reverseGeocode(lat, lng);
+          if (readableAddress && !addressInput.value.trim()) {
+            addressInput.value = readableAddress;
+          } else if (readableAddress && addressInput.value.trim() !== readableAddress) {
+            addressInput.value = `${addressInput.value.trim()} — ${readableAddress}`;
+          }
+
+          locationStatus.innerHTML = `Address updated from GPS! <a href="${mapsUrl}" target="_blank" rel="noopener">View Pin</a> — use <strong>Edit Address</strong> anytime to refine.`;
+          locationStatus.className = "location-status success";
+        },
+        (error) => {
+          locationStatus.textContent =
+            error.code === error.PERMISSION_DENIED
+              ? "Location permission denied. Type or edit your address manually."
+              : "Could not detect location. Type or edit your address manually.";
+          locationStatus.className = "location-status error";
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+
+    editAddressBtn.addEventListener("click", () => {
+      addressInput.focus();
+      const len = addressInput.value.length;
+      addressInput.setSelectionRange(len, len);
+      locationStatus.textContent = "Editing enabled — update house/PG number, floor, or landmark.";
+      locationStatus.className = "location-status";
+    });
+
+    clearAddressBtn.addEventListener("click", () => {
+      addressInput.value = "";
+      mapLinkInput.value = "";
+      locationStatus.textContent = "Address and GPS pin cleared.";
+      locationStatus.className = "location-status";
+      addressInput.focus();
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const cfg = PLAN_CONFIG[currentMode];
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const slot = document.getElementById("slot").value;
+      const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+      const unitText = qty === 1 ? cfg.unit : cfg.plural;
+      const preference = document.getElementById("preference").value;
+      const address = addressInput.value.trim();
+      const mapLink = mapLinkInput.value.trim();
+      const paymentMode = document.querySelector('input[name="paymentMode"]:checked').value;
+      const utr = document.getElementById("utr").value.trim();
+      const total = cfg.price * qty;
+
+      // 1. Send order to Google Sheet in the background
+      const orderPayload = {
+        name,
+        phone,
+        plan: cfg.name,
+        duration: `${qty} ${unitText}`,
+        total,
+        slot,
+        preference,
+        paymentMode,
+        utr,
+        address,
+        mapLink
+      };
+
+      fetch(GOOGLE_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(orderPayload)
+      }).catch(() => {});
+
+      // 2. Open WhatsApp with the formatted order
+      let paymentLine = `• *Payment:* ${paymentMode}`;
+      if (paymentMode.startsWith("UPI")) {
+        paymentLine += `\n• *UPI ID:* ${UPI_ID}`;
+        if (utr) {
+          paymentLine += `\n• *UPI Ref/UTR:* ${utr}`;
+        }
+      }
+
+      let addressBlock = `• *Address:* ${address}`;
+      if (mapLink) {
+        addressBlock += `\n• *Google Maps Pin:* ${mapLink}`;
+      }
+
+      const message =
+        `Hello Vinod Tiffin Services! I want to place an order:\n\n` +
+        `• *Plan:* ${cfg.name}\n` +
+        `• *Duration / Quantity:* ${qty} ${unitText}\n` +
+        `• *Total:* ₹${total.toLocaleString("en-IN")}\n` +
+        `• *Slot:* ${slot}\n` +
+        `• *Preference:* ${preference}\n` +
+        `${paymentLine}\n\n` +
+        `• *Name:* ${name}\n` +
+        `• *Phone:* ${phone}\n` +
+        `${addressBlock}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    });
+
+    updateTotal();
+  </script>
+</body>
+</html>
